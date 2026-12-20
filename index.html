@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>제이네 살림 추천템</title>
 <meta name="claude:search" content="제이네 살림 스레드와 인스타에 소개한 살림템을 번호순으로 모아 둔 링크 모음 페이지입니다. 번호나 상품 이름으로 검색하고 매장별로 골라 볼 수 있으며, 각 상품을 누르면 쿠팡 상품 페이지로 이동합니다. 크림색 바탕에 둥근 카드가 이어지는 링크인바이오 형태입니다.">
@@ -76,7 +77,7 @@ function drawChips(){chips.innerHTML=cats.map(c=>`<button type="button" aria-pre
 function draw(){
   const k=q.value.trim().toLowerCase().replace(/번$/,'');
   const shown=items.slice().reverse().filter(x=>(cat==='전체'||x.c===cat)&&(!k||String(x.n)===k||(x.t+' '+x.c+' '+x.d).toLowerCase().includes(k)));
-  list.innerHTML=shown.map(x=>`<a class="it" id="n${x.n}" href="${esc(out(x.u))}" target="_blank" rel="noopener sponsored"><span class="no">${x.n}</span><img src="${x.i}" alt=""><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small><span class="go">${x.s?'쿠팡에서 비슷한 제품 보기':'쿠팡에서 보기'} &rsaquo;</span></span></a>`).join('');
+  list.innerHTML=shown.map(x=>`<a class="it" id="n${x.n}" href="${esc(out(x.u))}" target="_blank" rel="noopener noreferrer sponsored"><span class="no">${x.n}</span><img src="${x.i}" alt=""><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small><span class="go">${x.s?'쿠팡에서 비슷한 제품 보기':'쿠팡에서 보기'} &rsaquo;</span></span></a>`).join('');
   empty.hidden=shown.length>0;
   count.textContent=`${shown.length}개`;
 }
